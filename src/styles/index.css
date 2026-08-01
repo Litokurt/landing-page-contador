@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Paleta extraída de la referencia — editar aquí para adaptar la marca */
+  --color-navy: 15 42 71; /* #0F2A47 — azul marino principal (textos, header, footer) */
+  --color-navy-light: 27 60 94; /* #1B3C5E */
+  --color-navy-dark: 10 30 51; /* #0A1E33 */
+
+  --color-amber: 227 160 62; /* #E3A03E — dorado/ámbar de acento (CTAs, detalles) */
+  --color-amber-light: 236 181 102; /* #ECB566 */
+  --color-amber-dark: 197 133 39; /* #C58527 */
+
+  --color-surface: 255 255 255; /* #FFFFFF */
+  --color-surface-alt: 247 249 251; /* #F7F9FB — fondo gris muy claro alterno */
+
+  --color-ink: 21 34 48; /* #152230 — texto principal */
+  --color-ink-muted: 100 116 139; /* #64748B — texto secundario / gris */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply font-sans text-ink antialiased bg-surface;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  @apply font-heading text-navy;
+}
+
+.section-eyebrow {
+  @apply text-amber-dark font-semibold tracking-[0.15em] uppercase text-xs sm:text-sm;
+}
+
+.container-section {
+  @apply mx-auto max-w-7xl px-5 sm:px-8 lg:px-10;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm sm:text-base font-semibold transition-all duration-300 ease-out;
+}
+
+.btn-primary {
+  @apply btn bg-amber text-navy-dark shadow-card hover:bg-amber-dark hover:-translate-y-0.5 hover:shadow-card-hover active:translate-y-0;
+}
+
+.btn-outline {
+  @apply btn bg-white text-navy border border-slate-200 hover:border-navy hover:-translate-y-0.5 hover:shadow-card active:translate-y-0;
+}
+
+.btn-secondary-dark {
+  @apply btn bg-white/10 text-white border border-white/25 hover:bg-white/20 hover:-translate-y-0.5 active:translate-y-0;
+}
+
+.card-hover {
+  @apply transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-card-hover;
+}
+
+.reveal {
+  opacity: 0;
+  animation: fadeUp 0.7s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    animation: none;
+  }
+}
